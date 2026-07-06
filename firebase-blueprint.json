@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missions & Quests | Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pac-yellow: #FFFF00;
+            --maze-blue: #00D4FF;
+            --bg-black: #080808;
+            --ghost-orange: #FFB847;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            background-color: var(--bg-black);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        /* PAC-MAN CURSOR WITH GLOW */
+        #pacman-cursor {
+            width: 45px; height: 45px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: var(--pac-yellow);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            clip-path: polygon(100% 25%, 100% 75%, 50% 50%, 100% 25%, 0% 0%, 0% 100%, 100% 100%);
+            box-shadow: 0 0 20px var(--pac-yellow);
+            transform: translate3d(-50%, -50%, 0);
+            will-change: transform;
+        }
+
+        .chomping { animation: chomp 0.2s infinite alternate; }
+
+        @keyframes chomp {
+            from { clip-path: polygon(100% 20%, 100% 80%, 50% 50%, 100% 20%, 0% 0%, 0% 100%, 100% 100%); }
+            to { clip-path: polygon(100% 48%, 100% 52%, 50% 50%, 100% 48%, 0% 0%, 0% 100%, 100% 100%); }
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            color: var(--pac-yellow);
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            color: var(--maze-blue);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+        .section-label::after { content: ""; flex: 1; height: 2px; background: var(--maze-blue); margin-left: 20px; opacity: 0.3; }
+
+        /* Projects Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .project-card {
+            background: #111;
+            border: 2px solid #222;
+            padding: 30px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            border-color: var(--maze-blue);
+            transform: translateY(-5px);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .project-card h3 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.75rem;
+            color: var(--pac-yellow);
+            margin-bottom: 15px;
+        }
+
+        .tech-stack {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 0.6rem;
+            font-family: 'Press Start 2P', cursive;
+            background: #222;
+            padding: 5px 8px;
+            color: var(--maze-blue);
+        }
+
+        /* Experience Section (The "Locked" Look) */
+        .experience-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 2px dashed #333;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .experience-box.unlocked {
+            background: rgba(0, 212, 255, 0.02);
+            border: 2px solid var(--maze-blue);
+            text-align: left;
+            padding: 40px;
+        }
+
+        .experience-box.unlocked:hover {
+            border-color: var(--pac-yellow);
+            background: rgba(255, 235, 59, 0.02);
+            box-shadow: 0 0 20px rgba(255, 255, 0, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .locked-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            filter: grayscale(1);
+            opacity: 0.5;
+        }
+
+        .experience-box h2 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            color: #555;
+            letter-spacing: 2px;
+        }
+
+        .experience-box p {
+            font-size: 0.9rem;
+            color: #444;
+            margin-top: 10px;
+        }
+
+        /* Glitch Animation for the "Locked" status */
+        .glitch {
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Navigation */
+        .back-nav { margin-top: 80px; text-align: center; }
+        .back-link {
+            font-family: 'Press Start 2P', cursive;
+            color: white; text-decoration: none; font-size: 0.7rem;
+            border: 2px solid white; padding: 15px 30px; transition: 0.3s;
+        }
+        .back-link:hover { background: white; color: black; }
+
+    </style>
+</head>
+<body>
+
+    <div id="pacman-cursor" class="chomping"></div>
+
+    <div class="container">
+        <h1>MISSIONS_LOG</h1>
+
+        <div class="section-label">ACTIVE_MISSIONS</div>
+        
+        <div class="project-grid">
+            <a href="https://civicos-751716872386.asia-southeast1.run.app" target="_blank" class="project-card" id="project-civicos" style="text-decoration: none; color: inherit;">
+                <div>
+                    <h3>CIVICOS</h3>
+                    <p style="color: #ccc; font-size: 0.9rem;">An intelligent, serverless urban governance and infrastructure telemetry platform. Uses multimodal AI (Gemini 1.5 Pro) to validate, triage, and route public hazard reports in real-time under 200ms.</p>
+                </div>
+                <div class="tech-stack">
+                    <span class="badge">NEXT.JS</span>
+                    <span class="badge">CLOUD RUN</span>
+                    <span class="badge">GEMINI 1.5 PRO</span>
+                    <span class="badge">FIRESTORE</span>
+                    <span class="badge">MAPS SDK</span>
+                </div>
+            </a>
+
+            <div class="project-card" id="project-akshita-erp">
+                <div>
+                    <h3>AKSHITA_TRADERS_ERP</h3>
+                    <p style="color: #ccc; font-size: 0.9rem;">A secure enterprise planning system built on a 3-tier decoupling pattern in Go. Utilizes a native HTML template embedding engine, MongoDB database, and standard net/http session tracking.</p>
+                </div>
+                <div class="tech-stack">
+                    <span class="badge">GO (GOLANG)</span>
+                    <span class="badge">MONGODB</span>
+                    <span class="badge">NET/HTTP</span>
+                    <span class="badge">HTML/TEMPLATE</span>
+                </div>
+            </div>
+
+            <div class="project-card" id="project-arcade-ui">
+                <div>
+                    <h3>PROJECT_ARCADE_UI</h3>
+                    <p style="color: #ccc; font-size: 0.9rem;">A full-scale portfolio built with retro gaming aesthetics and custom cursor logic.</p>
+                </div>
+                <div class="tech-stack">
+                    <span class="badge">HTML</span>
+                    <span class="badge">CSS</span>
+                    <span class="badge">JS</span>
+                </div>
+            </div>
+
+            <div class="project-card" id="project-nebula-dice">
+                <div>
+                    <h3>NEBULA_DICE_3D</h3>
+                    <p style="color: #ccc; font-size: 0.9rem;">Interactive 3D dice predictor with physics-based animations and betting logic.</p>
+                </div>
+                <div class="tech-stack">
+                    <span class="badge">THREE.JS</span>
+                    <span class="badge">CSS3D</span>
+                </div>
+            </div>
+
+            <div class="project-card" id="project-core-api">
+                <div>
+                    <h3>CORE_API_SERVER</h3>
+                    <p style="color: #ccc; font-size: 0.9rem;">Secure backend system for managing user high-scores and global mission data.</p>
+                </div>
+                <div class="tech-stack">
+                    <span class="badge">NODE.JS</span>
+                    <span class="badge">MONGO</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-label">CAREER_QUEST_LOG</div>
+
+        <div class="experience-box unlocked">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                <div>
+                    <h2 style="font-family: 'Press Start 2P', cursive; font-size: 0.8rem; color: var(--pac-yellow); text-shadow: 2px 2px var(--maze-blue); margin-bottom: 10px; line-height: 1.4;">QUEST_01: PYTHON / WEB DEV INTERN</h2>
+                    <h3 style="font-family: 'Press Start 2P', cursive; font-size: 0.7rem; color: white; margin-bottom: 8px;">ADANAC DIGITAL</h3>
+                    <p style="color: #888; font-size: 0.8rem; font-weight: bold; text-transform: uppercase;">Location: Delhi (Hybrid) | Reporting to Managing Director</p>
+                </div>
+                <div style="text-align: right;">
+                    <span style="font-family: 'Press Start 2P', cursive; font-size: 0.6rem; color: var(--maze-blue); background: rgba(0, 212, 255, 0.1); padding: 6px 12px; border: 1px solid var(--maze-blue);">UNLOCKED</span>
+                    <p style="font-size: 0.8rem; color: #ccc; margin-top: 12px; font-weight: bold;">JUNE 1, 2026 - JULY 10, 2026</p>
+                </div>
+            </div>
+            <p style="color: #ccc; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.6; font-family: 'Inter', sans-serif;">
+                Embarked on a professional quest within the IT Department of Adanac Digital. Responsible for Python application backend systems, handling data processing, managing web development initiatives, and working directly under leadership to align web features with company objectives.
+            </p>
+            <div class="tech-stack">
+                <span class="badge" style="background: rgba(255, 255, 0, 0.1); color: var(--pac-yellow); border: 1px solid var(--pac-yellow); padding: 5px 8px;">PYTHON</span>
+                <span class="badge" style="background: rgba(0, 212, 255, 0.1); color: var(--maze-blue); border: 1px solid var(--maze-blue); padding: 5px 8px;">WEB_DEVELOPMENT</span>
+                <span class="badge">BACKEND</span>
+                <span class="badge">IT_SYSTEMS</span>
+                <span class="badge">DATA_MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="back-nav">
+            <a href="index.html" class="back-link">ESC : BACK TO MENU</a>
+        </div>
+    </div>
+
+    <script src="cursor.js"></script>
+</body>
+</html>

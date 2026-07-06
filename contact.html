@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission History | Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pac-yellow: #FFFF00;
+            --maze-blue: #00D4FF;
+            --bg-black: #080808;
+            --trophy-gold: #FFD700;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            background-color: var(--bg-black);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        /* PAC-MAN CURSOR WITH GLOW */
+        #pacman-cursor {
+            width: 45px; height: 45px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: var(--pac-yellow);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            clip-path: polygon(100% 25%, 100% 75%, 50% 50%, 100% 25%, 0% 0%, 0% 100%, 100% 100%);
+            box-shadow: 0 0 20px var(--pac-yellow);
+            transform: translate3d(-50%, -50%, 0);
+            will-change: transform;
+        }
+
+        .chomping { animation: chomp 0.2s infinite alternate; }
+
+        @keyframes chomp {
+            from { clip-path: polygon(100% 20%, 100% 80%, 50% 50%, 100% 20%, 0% 0%, 0% 100%, 100% 100%); }
+            to { clip-path: polygon(100% 48%, 100% 52%, 50% 50%, 100% 48%, 0% 0%, 0% 100%, 100% 100%); }
+        }
+
+        .container { max-width: 900px; margin: 0 auto; }
+
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            color: var(--pac-yellow);
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+        }
+
+        /* Timeline Styling */
+        .section-label {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            color: var(--maze-blue);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+        .section-label::after { content: ""; flex: 1; height: 2px; background: var(--maze-blue); margin-left: 20px; opacity: 0.3; }
+
+        .timeline { border-left: 4px solid var(--maze-blue); margin-left: 20px; padding-left: 30px; position: relative; }
+
+        .stage-box {
+            background: #121212;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #222;
+            position: relative;
+            transition: 0.3s;
+        }
+        
+        /* The dot on the timeline */
+        .stage-box::before {
+            content: ""; position: absolute; left: -39px; top: 35px;
+            width: 14px; height: 14px; background: var(--pac-yellow);
+            border-radius: 50%; box-shadow: 0 0 10px var(--pac-yellow);
+        }
+
+        .stage-box:hover { border-color: var(--pac-yellow); transform: translateX(10px); }
+
+        .year-tag {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6rem;
+            color: var(--maze-blue);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .school-name { font-family: 'Press Start 2P', cursive; font-size: 0.9rem; margin-bottom: 10px; }
+        .degree { color: #888; font-weight: bold; text-transform: uppercase; font-size: 0.8rem; }
+
+        /* Achievements Section */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px; margin-top: 20px;
+        }
+
+        .trophy-card {
+            background: #121212;
+            border: 2px solid #222;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .trophy-card:hover { border-color: var(--trophy-gold); }
+
+        .icon { font-size: 1.5rem; }
+        .trophy-text h4 { font-family: 'Press Start 2P', cursive; font-size: 0.6rem; color: var(--trophy-gold); margin-bottom: 8px; }
+        .trophy-text p { font-size: 0.85rem; color: #ccc; }
+
+        /* Footer Nav */
+        .back-nav { margin-top: 80px; text-align: center; }
+        .back-link {
+            font-family: 'Press Start 2P', cursive;
+            color: white; text-decoration: none; font-size: 0.7rem;
+            border: 2px solid white; padding: 15px 30px; transition: 0.3s;
+        }
+        .back-link:hover { background: white; color: black; }
+
+    </style>
+</head>
+<body>
+
+    <div id="pacman-cursor" class="chomping"></div>
+
+    <div class="container">
+        <h1>MISSION HISTORY</h1>
+
+        <div class="section-label">EDUCATION_STAGES</div>
+        
+        <div class="timeline">
+            <div class="stage-box">
+                <span class="year-tag">2024 - 2028(EXPECTED)</span>
+                <h3 class="school-name">JAYPEE INSTITUTE OF INFORMATION TECHNOLOGY</h3>
+                <p class="degree">Bachelor of Technology (Computer Science)</p>
+            </div>
+
+            <div class="stage-box">
+                <span class="year-tag">2023 - 2024</span>
+                <h3 class="school-name">PRESTIGE PUBLIC SCHOOL</h3>
+                <p class="degree">Class 12th - Mathematics & Science</p>
+            </div>
+        </div>
+
+        <div class="section-label" style="margin-top: 60px;">ACHIEVEMENTS_UNLOCKED</div>
+
+        <div class="achievement-grid">
+            <div class="trophy-card">
+                <div class="icon">🏆</div>
+                <div class="trophy-text">
+                    <h4>HACKATHON WINNER</h4>
+                    <p>First place in the "Code-Maze" regional developer challenge.</p>
+                </div>
+            </div>
+
+            <div class="trophy-card">
+                <div class="icon">⭐</div>
+                <div class="trophy-text">
+                    <h4>OPEN SOURCE</h4>
+                    <p>Successfully merged 10+ PRs in major community repositories.</p>
+                </div>
+            </div>
+
+            <div class="trophy-card">
+                <div class="icon">👾</div>
+                <div class="trophy-text">
+                    <h4>TOP CODER</h4>
+                    <p>Achieved a Global Rank of 500 on Competitive Platforms.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-nav">
+            <a href="index.html" class="back-link">ESC : BACK TO MENU</a>
+        </div>
+    </div>
+
+    <script src="cursor.js"></script>
+</body>
+</html>

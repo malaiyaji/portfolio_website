@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YASH MALAIYA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pac-yellow: #FFFF00; /* Pure yellow for maximum visibility */
+            --maze-blue: #00D4FF;  /* Bright Cyan for better contrast */
+            --ghost-red: #FF3131;
+            --bg-black: #080808;
+            --text-gray: #E0E0E0;  /* Off-white for easy reading */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            background-color: var(--bg-black);
+            color: white;
+            font-family: 'Inter', sans-serif; /* Clean font for body text */
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* PAC-MAN CURSOR WITH GLOW */
+        #pacman-cursor {
+            width: 45px; height: 45px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: var(--pac-yellow);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            clip-path: polygon(100% 25%, 100% 75%, 50% 50%, 100% 25%, 0% 0%, 0% 100%, 100% 100%);
+            box-shadow: 0 0 20px var(--pac-yellow);
+            transform: translate3d(-50%, -50%, 0);
+            will-change: transform;
+        }
+
+        .chomping { animation: chomp 0.2s infinite alternate; }
+
+        @keyframes chomp {
+            from { clip-path: polygon(100% 20%, 100% 80%, 50% 50%, 100% 20%, 0% 0%, 0% 100%, 100% 100%); }
+            to { clip-path: polygon(100% 48%, 100% 52%, 50% 50%, 100% 48%, 0% 0%, 0% 100%, 100% 100%); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Retro HUD Styling */
+        .hud {
+            font-family: 'Press Start 2P', cursive;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 80px;
+            padding: 20px;
+            border: 3px solid var(--maze-blue);
+            background: rgba(0, 212, 255, 0.05);
+            color: var(--pac-yellow);
+        }
+
+        .hud span { font-size: 0.9rem; }
+        .score { color: white; }
+
+        /* Main Header */
+        header { text-align: center; margin-bottom: 100px; }
+        
+        h1 { 
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(2rem, 6vw, 4rem);
+            color: white;
+            text-shadow: 5px 5px var(--maze-blue);
+            margin-bottom: 20px;
+        }
+
+        /* Enhanced Project Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #121212;
+            border-left: 8px solid var(--maze-blue);
+            padding: 40px;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .card:hover {
+            background: #1a1a1a;
+            border-left-color: var(--pac-yellow);
+            transform: translateX(10px);
+            box-shadow: -10px 0 20px rgba(255, 255, 0, 0.1);
+        }
+
+        .card h3 { 
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            color: var(--pac-yellow);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Power Pellet Menu */
+      nav {
+            margin-top: 100px;
+            display: flex;
+            justify-content: space-between; /* This spreads them out perfectly */
+            align-items: center;
+            width: 100%;
+            padding: 20px 0;
+            border-top: 2px dashed rgba(0, 212, 255, 0.3); /* Adds a subtle "path" look */
+        }
+        /* Styling for the New Badge in Nav */
+        .new-badge {
+            font-size: 0.4rem;
+            color: var(--pac-yellow);
+            margin-left: 8px;
+            padding: 2px 4px;
+            border: 1px solid var(--pac-yellow);
+            animation: pulse 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Ensure the nav can handle 5 items on smaller screens */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+        .link {
+            font-family: 'Press Start 2P', cursive;
+            text-decoration: none;
+            color: white;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .link:hover {
+            color: var(--pac-yellow);
+            border: 2px solid var(--pac-yellow);
+            background: rgba(255, 255, 0, 0.05);
+        }
+
+        .dot { width: 10px; height: 10px; background: white; border-radius: 50%; margin-right: 15px; }
+
+    </style>
+</head>
+<body>
+
+    <div id="pacman-cursor" class="chomping"></div>
+
+    <div class="container">
+        <div class="hud">
+            <div>HIGH SCORE<br><span class="score">000000</span></div>
+            <div style="text-align: right;">LEVEL<br><span class="score">01</span></div>
+        </div>
+
+        <header>
+            <h1>YASH JAIN MALAIYA</h1>
+            <p style="color: var(--maze-blue); font-weight: bold; letter-spacing: 8px; text-transform: uppercase;">Fullstack Developer</p>
+        </header>
+
+        <section class="grid">
+            <div class="card">
+                <h3>MISSION 01</h3>
+                <p>Architecting robust backend systems that handle millions of requests without breaking.</p>
+            </div>
+            <div class="card">
+                <h3>MISSION 02</h3>
+                <p>Crafting high-fidelity user interfaces with pixel-perfect precision and smooth animations.</p>
+            </div>
+            <div class="card">
+                <h3>MISSION 03</h3>
+                <p>Deploying cloud infrastructure and managing secure database clusters for global scale.</p>
+            </div>
+        </section>
+        <nav>
+            <a href="education.html" class="link">
+                <div class="dot"></div>
+                <span>EDUCATION</span>
+            </a>
+            <a href="tecskills.html" class="link">
+                <div class="dot"></div>
+                <span>SKILLS</span>
+            </a>
+            <a href="works.html" class="link">
+                <div class="dot"></div>
+                <span>WORKS</span>
+            </a>
+            <a href="contact.html" class="link">
+                <div class="dot"></div>
+                <span>CONTACT</span>
+            </a>
+            <a href="reviews.html" class="link review-link">
+                <div class="dot"></div>
+                <span>PLAYER_LOGS</span>
+                <span class="new-badge">NEW</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="cursor.js"></script>
+</body>
+</html>

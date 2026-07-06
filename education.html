@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Inventory | Skills</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pac-yellow: #FFFF00;
+            --maze-blue: #00D4FF;
+            --bg-black: #080808;
+            --chip-bg: rgba(0, 212, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            background-color: var(--bg-black);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            padding: 40px;
+        }
+
+        /* PAC-MAN CURSOR WITH GLOW */
+        #pacman-cursor {
+            width: 45px; height: 45px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: var(--pac-yellow);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            clip-path: polygon(100% 25%, 100% 75%, 50% 50%, 100% 25%, 0% 0%, 0% 100%, 100% 100%);
+            box-shadow: 0 0 20px var(--pac-yellow);
+            transform: translate3d(-50%, -50%, 0);
+            will-change: transform;
+        }
+
+        .chomping { animation: chomp 0.2s infinite alternate; }
+
+        @keyframes chomp {
+            from { clip-path: polygon(100% 20%, 100% 80%, 50% 50%, 100% 20%, 0% 0%, 0% 100%, 100% 100%); }
+            to { clip-path: polygon(100% 48%, 100% 52%, 50% 50%, 100% 48%, 0% 0%, 0% 100%, 100% 100%); }
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            color: var(--pac-yellow);
+            font-size: 1.8rem;
+            margin-bottom: 60px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* Skill Sections */
+        .section-header {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            color: var(--maze-blue);
+            margin: 50px 0 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed var(--maze-blue);
+        }
+
+        /* Skill Chips Grid */
+        .skills-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-chip {
+            background: var(--chip-bg);
+            border: 2px solid var(--maze-blue);
+            padding: 12px 24px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .skill-chip:hover {
+            background: var(--pac-yellow);
+            border-color: var(--pac-yellow);
+            color: black;
+            transform: scale(1.1) rotate(-2deg);
+        }
+
+        .skill-chip span {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6rem;
+        }
+
+        /* Small square "pellet" inside chip */
+        .pellet {
+            width: 8px; height: 8px;
+            background: var(--pac-yellow);
+            box-shadow: 0 0 5px var(--pac-yellow);
+        }
+        .skill-chip:hover .pellet {
+            background: black;
+            box-shadow: none;
+        }
+
+        /* Soft Skills Layout */
+        .soft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .soft-card {
+            background: #111;
+            padding: 30px;
+            border: 1px solid #222;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .soft-card::before {
+            content: "UPGRADE";
+            position: absolute;
+            top: 5px; right: 5px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.4rem;
+            color: #333;
+        }
+
+        .soft-card:hover {
+            border-color: var(--maze-blue);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .soft-card h3 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            color: var(--pac-yellow);
+            margin-bottom: 10px;
+        }
+
+        .soft-card p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* Navigation */
+        .back-nav {
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .back-link {
+            font-family: 'Press Start 2P', cursive;
+            color: white;
+            text-decoration: none;
+            font-size: 0.7rem;
+            padding: 15px 30px;
+            border: 2px solid white;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            background: white;
+            color: black;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="pacman-cursor" class="chomping"></div>
+
+    <div class="container">
+        <h1>SYSTEM INVENTORY</h1>
+
+        <div class="section-header">TECHNICAL_SKILLS.EXE</div>
+        <div class="skills-flex">
+            <div class="skill-chip"><div class="pellet"></div><span>HTML5</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>CSS3</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>JAVASCRIPT</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>REACT.JS</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>NODE.JS</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>PYTHON</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>SQL</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>GIT</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>C++</span></div>
+        </div>
+        <div class="section-header">SOFT_SKILLS.EXE</div>
+        <div class="skills-flex">
+            <div class="skill-chip"><div class="pellet"></div><span>LEADERSHIP</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>ABSTRACT THINKING</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>PUBLIC SPEAKING</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>COLLABORATION</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>NAVIGATING AMBIGUITY</span></div>
+            <div class="skill-chip"><div class="pellet"></div><span>CREATIVE</span></div>
+        </div>
+
+        <div class="section-header">PASSIVE_BUFFS.SYS</div>
+        <div class="soft-grid">
+            <div class="soft-card">
+                <h3>ADAPTIVE LEARNING</h3>
+                <p>Quickly processing new documentation and mastering emerging tech stacks.</p>
+            </div>
+            <div class="soft-card">
+                <h3>COMMUNICATION</h3>
+                <p>Translating complex technical jargon into clear, actionable business insights.</p>
+            </div>
+            <div class="soft-card">
+                <h3>CRITICAL THINKING</h3>
+                <p>Deconstructing massive problems into manageable, solvable micro-tasks.</p>
+            </div>
+        </div>
+        <div class="back-nav">
+            <a href="index.html" class="back-link">ESC : BACK TO MENU</a>
+        </div>
+    </div>
+
+    <script src="cursor.js"></script>
+</body>
+</html>
