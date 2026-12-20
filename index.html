@@ -3,29 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>High Score | Contact</title>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>YASH MALAIYA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --pac-yellow: #FFFF00;
-            --maze-blue: #00D4FF;
-            --bg-black: #050505; /* Slightly deeper black */
-            --ghost-pink: #FFB8FF;
+            --pac-yellow: #FFFF00; /* Pure yellow for maximum visibility */
+            --maze-blue: #00D4FF;  /* Bright Cyan for better contrast */
+            --ghost-red: #FF3131;
+            --bg-black: #080808;
+            --text-gray: #E0E0E0;  /* Off-white for easy reading */
         }
 
-        /* Standardize the vibe */
         * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
 
         body {
             background-color: var(--bg-black);
             color: white;
-            /* Switched the whole body to pixel font for consistent vibe */
-            font-family: 'Press Start 2P', cursive; 
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+            font-family: 'Inter', sans-serif; /* Clean font for body text */
+            overflow-x: hidden;
+            line-height: 1.6;
         }
 
         /* PAC-MAN CURSOR WITH GLOW */
@@ -51,131 +47,195 @@
             to { clip-path: polygon(100% 48%, 100% 52%, 50% 50%, 100% 48%, 0% 0%, 0% 100%, 100% 100%); }
         }
 
-        .container { 
-            width: 100%; 
-            max-width: 900px; 
-            padding: 20px;
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
         }
 
-        h1 {
+        /* Retro HUD Styling */
+        .hud {
+            font-family: 'Press Start 2P', cursive;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 80px;
+            padding: 20px;
+            border: 3px solid var(--maze-blue);
+            background: rgba(0, 212, 255, 0.05);
             color: var(--pac-yellow);
-            font-size: 2.5rem;
+        }
+
+        .hud span { font-size: 0.9rem; }
+        .score { color: white; }
+
+        /* Main Header */
+        header { text-align: center; margin-bottom: 100px; }
+        
+        h1 { 
+            font-family: 'Press Start 2P', cursive;
+            font-size: clamp(2rem, 6vw, 4rem);
+            color: white;
+            text-shadow: 5px 5px var(--maze-blue);
             margin-bottom: 20px;
-            text-align: center;
-            animation: pulse 1.5s infinite;
-            text-shadow: 4px 4px var(--maze-blue);
+        }
+
+        /* Enhanced Project Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #121212;
+            border-left: 8px solid var(--maze-blue);
+            padding: 40px;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .card:hover {
+            background: #1a1a1a;
+            border-left-color: var(--pac-yellow);
+            transform: translateX(10px);
+            box-shadow: -10px 0 20px rgba(255, 255, 0, 0.1);
+        }
+
+        .card h3 { 
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            color: var(--pac-yellow);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Power Pellet Menu */
+      nav {
+            margin-top: 100px;
+            display: flex;
+            justify-content: space-between; /* This spreads them out perfectly */
+            align-items: center;
+            width: 100%;
+            padding: 20px 0;
+            border-top: 2px dashed rgba(0, 212, 255, 0.3); /* Adds a subtle "path" look */
+        }
+        /* Styling for the New Badge in Nav */
+        .new-badge {
+            font-size: 0.4rem;
+            color: var(--pac-yellow);
+            margin-left: 8px;
+            padding: 2px 4px;
+            border: 1px solid var(--pac-yellow);
+            animation: pulse 1s infinite;
+            vertical-align: middle;
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 1; filter: brightness(1); }
-            50% { opacity: 0.7; filter: brightness(1.5); }
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
         }
-
-        .sub-text {
-            font-size: 0.7rem;
-            color: var(--maze-blue);
-            margin-bottom: 60px;
-            letter-spacing: 2px;
-            text-align: center;
+        
+        /* Ensure the nav can handle 5 items on smaller screens */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
         }
-
-        /* Leaderboard Table Style */
-        .contact-list {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .contact-item {
-            display: grid;
-            /* Adjusted grid for better alignment of long emails */
-            grid-template-columns: 8% 32% 60%;
-            align-items: center;
-            padding: 25px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 2px solid transparent;
+        .link {
+            font-family: 'Press Start 2P', cursive;
             text-decoration: none;
             color: white;
-            transition: all 0.3s ease;
-        }
-
-        .contact-item:hover {
-            border-color: var(--pac-yellow);
-            background: rgba(255, 235, 59, 0.1);
-            transform: scale(1.03);
-            box-shadow: 0 0 20px rgba(255, 255, 0, 0.1);
-        }
-
-        .rank { color: #444; font-size: 0.8rem; }
-        .label { color: var(--ghost-pink); font-size: 0.6rem; text-align: left; }
-        
-        /* THE FIX: Smaller font for long text like emails to keep it on one line */
-        .value { 
-            text-align: right; 
-            font-size: 0.65rem; 
-            line-height: 1.2;
-            color: #fff;
-            text-transform: uppercase;
-        }
-
-        .contact-item:hover .rank { color: #fff; }
-        .contact-item:hover .label { color: var(--maze-blue); }
-        .contact-item:hover .value { 
-            color: var(--pac-yellow); 
-            text-shadow: 0 0 8px var(--pac-yellow); 
-        }
-
-        /* Footer Nav */
-        .footer-nav { margin-top: 60px; text-align: center; }
-        .back-btn {
-            color: #666;
-            text-decoration: none;
-            font-size: 0.6rem;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            border: 2px solid transparent;
             transition: 0.3s;
         }
-        .back-btn:hover { color: white; text-shadow: 0 0 5px white; }
+
+        .link:hover {
+            color: var(--pac-yellow);
+            border: 2px solid var(--pac-yellow);
+            background: rgba(255, 255, 0, 0.05);
+        }
+
+        .dot { width: 10px; height: 10px; background: white; border-radius: 50%; margin-right: 15px; }
 
     </style>
+<style>
+@media (max-width:600px){body{overflow:auto!important;height:auto!important;min-height:100vh;padding:20px 12px!important}h1{font-size:1.3rem!important;line-height:1.8}.contact-item{grid-template-columns:1fr!important;gap:10px}.value{text-align:left!important;overflow-wrap:anywhere}.hud{margin-bottom:40px!important}.school-name{line-height:1.8;overflow-wrap:anywhere}}
+.school-name{line-height:1.7}
+@media (hover:none),(pointer:coarse){*{cursor:auto!important}#pacman-cursor,.ghost-trail{display:none!important}}
+</style>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!/index\.html$|\/$/.test(location.pathname))location.href='index.html'});</script>
+<style>.start{display:inline-block;font:.8rem 'Press Start 2P',monospace;background:#FFFF00;color:#000;padding:18px 28px;text-decoration:none;box-shadow:5px 5px 0 #00D4FF;transition:transform .2s}.start:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 #00D4FF}</style>
 </head>
 <body>
 
     <div id="pacman-cursor" class="chomping"></div>
 
     <div class="container">
-        <h1>GAME OVER</h1>
-        <p class="sub-text">COMMUNICATION_LINK_ESTABLISHED</p>
-
-        <div class="contact-list">
-            <a href="tel:+919039530400" class="contact-item">
-                <span class="rank">1ST</span>
-                <span class="label">PHONE_COMMS</span>
-                <span class="value">+91 9039530400</span>
-            </a>
-
-            <a href="mailto:yashjainmalaiya@gmail.com" class="contact-item">
-                <span class="rank">2ND</span>
-                <span class="label">E_MAIL</span>
-                <span class="value">yashjainmalaiya@gmail.com</span>
-            </a>
-
-            <a href="http://linkedin.com/in/yash-malaiya-56aa30390" target="_blank" class="contact-item">
-                <span class="rank">3RD</span>
-                <span class="label">LINKED_IN</span>
-                <span class="value">YASH MALAIYA</span>
-            </a>
-
-            <a href="https://github.com/malaiyaji" target="_blank" class="contact-item">
-                <span class="rank">4TH</span>
-                <span class="label">GIT_HUB</span>
-                <span class="value">malaiyaji</span>
-            </a>
+        <div class="hud">
+            <div>HIGH SCORE<br><span class="score">000000</span></div>
+            <div style="text-align: right;">LEVEL<br><span class="score">01</span></div>
         </div>
 
-        <div class="footer-nav">
-            <a href="index.html" class="back-btn">PRESS [ESC] TO RETURN TO MENU</a>
-        </div>
+        <header>
+            <h1>YASH JAIN MALAIYA</h1>
+            <p style="color: var(--maze-blue); font-weight: bold; letter-spacing: 8px; text-transform: uppercase;">Fullstack Developer</p>
+<p style="margin-top:20px;color:#E0E0E0">B.Tech CS (2028) · Looking for internships · Currently learning Power BI</p>
+        <p style="margin-top:36px"><a class="start" href="works.html">▶ PRESS START</a> <a class="start" style="margin-left:14px;margin-top:14px" href="Yash_Malaiya_CV.pdf" download>RESUME</a></p>
+</header>
+
+        <section class="grid">
+            <div class="card">
+                <h3>MISSION 01</h3>
+                <p>Building backends with Go, Flask and MongoDB, like the Akshita Traders ERP.</p>
+            </div>
+            <div class="card">
+                <h3>MISSION 02</h3>
+                <p>Crafting high-fidelity user interfaces with pixel-perfect precision and smooth animations.</p>
+            </div>
+            <div class="card">
+                <h3>MISSION 03</h3>
+                <p>Web Developer Intern at Adanac Digital, June to July 2026.</p>
+            </div>
+        </section>
+        <nav>
+            <a href="education.html" class="link">
+                <div class="dot"></div>
+                <span>EDUCATION</span>
+            </a>
+            <a href="tecskills.html" class="link">
+                <div class="dot"></div>
+                <span>SKILLS</span>
+            </a>
+            <a href="works.html" class="link">
+                <div class="dot"></div>
+                <span>WORKS</span>
+            </a>
+            <a href="contact.html" class="link">
+                <div class="dot"></div>
+                <span>CONTACT</span>
+            </a>
+            <a href="reviews.html" class="link review-link">
+                <div class="dot"></div>
+                <span>PLAYER_LOGS</span>
+                <span class="new-badge">NEW</span>
+            </a>
+        </nav>
     </div>
 
     <script src="cursor.js"></script>
+<script src="arcade.js"></script>
 </body>
 </html>

@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YASH MALAIYA</title>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <title>Player Log | Reviews</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         :root {
-            --pac-yellow: #FFFF00; /* Pure yellow for maximum visibility */
-            --maze-blue: #00D4FF;  /* Bright Cyan for better contrast */
+            --pac-yellow: #FFFF00;
+            --maze-blue: #00D4FF;
+            --bg-black: #050505;
             --ghost-red: #FF3131;
-            --bg-black: #080808;
-            --text-gray: #E0E0E0;  /* Off-white for easy reading */
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
@@ -19,8 +18,8 @@
         body {
             background-color: var(--bg-black);
             color: white;
-            font-family: 'Inter', sans-serif; /* Clean font for body text */
-            overflow-x: hidden;
+            font-family: 'Press Start 2P', cursive;
+            padding: 40px 20px;
             line-height: 1.6;
         }
 
@@ -47,185 +46,287 @@
             to { clip-path: polygon(100% 48%, 100% 52%, 50% 50%, 100% 48%, 0% 0%, 0% 100%, 100% 100%); }
         }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 60px 20px;
-        }
+        .container { max-width: 800px; margin: 0 auto; }
 
-        /* Retro HUD Styling */
-        .hud {
-            font-family: 'Press Start 2P', cursive;
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 80px;
-            padding: 20px;
-            border: 3px solid var(--maze-blue);
-            background: rgba(0, 212, 255, 0.05);
+        h1 {
             color: var(--pac-yellow);
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 3px 3px var(--ghost-red);
         }
 
-        .hud span { font-size: 0.9rem; }
-        .score { color: white; }
+        .review-form {
+            border: 3px solid var(--maze-blue);
+            padding: 30px;
+            margin-bottom: 60px;
+            background: rgba(0, 212, 255, 0.05);
+        }
 
-        /* Main Header */
-        header { text-align: center; margin-bottom: 100px; }
-        
-        h1 { 
-            font-family: 'Press Start 2P', cursive;
-            font-size: clamp(2rem, 6vw, 4rem);
-            color: white;
-            text-shadow: 5px 5px var(--maze-blue);
+        .form-title {
+            font-size: 0.7rem;
+            color: var(--maze-blue);
             margin-bottom: 20px;
+            display: block;
         }
 
-        /* Enhanced Project Cards */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
+        input, textarea {
+            width: 100%;
+            background: #111;
+            border: 2px solid #333;
+            color: var(--pac-yellow);
+            padding: 15px;
+            margin-bottom: 20px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6rem;
+            outline: none;
         }
 
-        .card {
+        input:focus, textarea:focus { border-color: var(--pac-yellow); }
+
+        .submit-btn {
+            background: var(--pac-yellow);
+            color: black;
+            border: none;
+            padding: 15px 30px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            transition: 0.3s;
+            display: block;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: white;
+            box-shadow: 0 0 20px white;
+            transform: scale(1.02);
+        }
+
+        .review-list { display: flex; flex-direction: column; gap: 20px; }
+
+        .review-card {
             background: #121212;
-            border-left: 8px solid var(--maze-blue);
-            padding: 40px;
-            transition: 0.4s;
+            border-left: 5px solid var(--maze-blue);
+            padding: 20px;
             position: relative;
         }
 
-        .card:hover {
-            background: #1a1a1a;
-            border-left-color: var(--pac-yellow);
-            transform: translateX(10px);
-            box-shadow: -10px 0 20px rgba(255, 255, 0, 0.1);
-        }
-
-        .card h3 { 
-            font-family: 'Press Start 2P', cursive;
-            font-size: 0.8rem;
+        .player-name {
             color: var(--pac-yellow);
-            margin-bottom: 20px;
-            letter-spacing: 1px;
+            font-size: 0.6rem;
+            margin-bottom: 10px;
+            display: block;
         }
 
-        .card p {
-            color: var(--text-gray);
-            font-size: 1.1rem;
-            font-weight: 400;
-        }
+        .player-text { font-size: 0.55rem; color: #ccc; line-height: 1.8; }
 
-        /* Power Pellet Menu */
-      nav {
-            margin-top: 100px;
-            display: flex;
-            justify-content: space-between; /* This spreads them out perfectly */
-            align-items: center;
-            width: 100%;
-            padding: 20px 0;
-            border-top: 2px dashed rgba(0, 212, 255, 0.3); /* Adds a subtle "path" look */
-        }
-        /* Styling for the New Badge in Nav */
-        .new-badge {
+        /* Verified Badge for Approved Reviews */
+        .verified-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
             font-size: 0.4rem;
-            color: var(--pac-yellow);
-            margin-left: 8px;
-            padding: 2px 4px;
-            border: 1px solid var(--pac-yellow);
-            animation: pulse 1s infinite;
-            vertical-align: middle;
+            color: var(--maze-blue);
+            border: 1px solid var(--maze-blue);
+            padding: 4px;
         }
 
-        @keyframes pulse {
-            0% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(0.9); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-        
-        /* Ensure the nav can handle 5 items on smaller screens */
-        @media (max-width: 768px) {
-            nav {
-                flex-direction: column;
-                gap: 15px;
-                align-items: flex-start;
-            }
-        }
-        .link {
-            font-family: 'Press Start 2P', cursive;
+        .footer-nav { margin-top: 60px; text-align: center; }
+        .back-link {
+            color: #444;
             text-decoration: none;
-            color: white;
-            font-size: 0.7rem;
-            display: flex;
-            align-items: center;
-            padding: 10px 20px;
-            border: 2px solid transparent;
+            font-size: 0.6rem;
             transition: 0.3s;
         }
-
-        .link:hover {
-            color: var(--pac-yellow);
-            border: 2px solid var(--pac-yellow);
-            background: rgba(255, 255, 0, 0.05);
-        }
-
-        .dot { width: 10px; height: 10px; background: white; border-radius: 50%; margin-right: 15px; }
-
+        .back-link:hover { color: white; }
     </style>
+<style>
+@media (max-width:600px){body{overflow:auto!important;height:auto!important;min-height:100vh;padding:20px 12px!important}h1{font-size:1.3rem!important;line-height:1.8}.contact-item{grid-template-columns:1fr!important;gap:10px}.value{text-align:left!important;overflow-wrap:anywhere}.hud{margin-bottom:40px!important}.school-name{line-height:1.8;overflow-wrap:anywhere}}
+.school-name{line-height:1.7}
+@media (hover:none),(pointer:coarse){*{cursor:auto!important}#pacman-cursor,.ghost-trail{display:none!important}}
+</style>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!/index\.html$|\/$/.test(location.pathname))location.href='index.html'});</script>
 </head>
 <body>
 
     <div id="pacman-cursor" class="chomping"></div>
 
     <div class="container">
-        <div class="hud">
-            <div>HIGH SCORE<br><span class="score">000000</span></div>
-            <div style="text-align: right;">LEVEL<br><span class="score">01</span></div>
+        <h1>PLAYER_LOGS</h1>
+
+        <div class="review-form">
+            <span class="form-title">> ADD_NEW_FEEDBACK</span>
+            <input type="text" placeholder="PLAYER_NAME..." id="nameInput">
+            <textarea rows="4" placeholder="YOUR_REVIEW_MESSAGE..." id="msgInput"></textarea>
+            <button class="submit-btn" onclick="addReview()">SUBMIT_DATA</button>
         </div>
 
-        <header>
-            <h1>YASH JAIN MALAIYA</h1>
-            <p style="color: var(--maze-blue); font-weight: bold; letter-spacing: 8px; text-transform: uppercase;">Fullstack Developer</p>
-        </header>
+        <div class="section-label" style="font-size: 0.7rem; color: var(--maze-blue); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+            <span>RECENT_COMMITS:</span>
+            <span id="db-status" style="font-size: 0.5rem; color: #444; text-transform: uppercase; letter-spacing: 1px;">CONNECTING...</span>
+        </div>
 
-        <section class="grid">
-            <div class="card">
-                <h3>MISSION 01</h3>
-                <p>Architecting robust backend systems that handle millions of requests without breaking.</p>
+        <div class="review-list" id="reviewContainer">
+            <div class="review-card">
+                <span class="player-name">SYSTEM</span>
+                <p class="player-text">AWAITING CONNECTION TO FIREBASE...</p>
             </div>
-            <div class="card">
-                <h3>MISSION 02</h3>
-                <p>Crafting high-fidelity user interfaces with pixel-perfect precision and smooth animations.</p>
-            </div>
-            <div class="card">
-                <h3>MISSION 03</h3>
-                <p>Deploying cloud infrastructure and managing secure database clusters for global scale.</p>
-            </div>
-        </section>
-        <nav>
-            <a href="education.html" class="link">
-                <div class="dot"></div>
-                <span>EDUCATION</span>
-            </a>
-            <a href="tecskills.html" class="link">
-                <div class="dot"></div>
-                <span>SKILLS</span>
-            </a>
-            <a href="works.html" class="link">
-                <div class="dot"></div>
-                <span>WORKS</span>
-            </a>
-            <a href="contact.html" class="link">
-                <div class="dot"></div>
-                <span>CONTACT</span>
-            </a>
-            <a href="reviews.html" class="link review-link">
-                <div class="dot"></div>
-                <span>PLAYER_LOGS</span>
-                <span class="new-badge">NEW</span>
-            </a>
-        </nav>
+        </div>
+
+        <div class="footer-nav">
+            <a href="index.html" class="back-link">ESC : RETURN TO MENU</a>
+        </div>
     </div>
 
     <script src="cursor.js"></script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, query, where, onSnapshot, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+       const firebaseConfig = {
+         apiKey: "AIzaSyCR9h69OUkd_LltCoBvJnA2Ht7TDD0QY8U",
+         authDomain: "malaiya-ji-portfolio.firebaseapp.com",
+         projectId: "malaiya-ji-portfolio",
+         storageBucket: "malaiya-ji-portfolio.firebasestorage.app",
+         messagingSenderId: "16959984791",
+         appId: "1:16959984791:web:eb338580a97b75913845d2",
+         measurementId: "G-NEEC4QNZVJ"
+       };
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        const reviewsCol = collection(db, 'reviews');
+
+        const OperationType = {
+            CREATE: 'create',
+            UPDATE: 'update',
+            DELETE: 'delete',
+            LIST: 'list',
+            GET: 'get',
+            WRITE: 'write',
+        };
+
+        function handleFirestoreError(error, operationType, path) {
+            const errInfo = {
+                error: error instanceof Error ? error.message : String(error),
+                authInfo: {
+                    userId: auth.currentUser ? auth.currentUser.uid : null,
+                    email: auth.currentUser ? auth.currentUser.email : null,
+                    emailVerified: auth.currentUser ? auth.currentUser.emailVerified : null,
+                    isAnonymous: auth.currentUser ? auth.currentUser.isAnonymous : null,
+                },
+                operationType,
+                path
+            };
+            console.warn('Firestore Operation status message:', JSON.stringify(errInfo));
+            
+            const container = document.getElementById('reviewContainer');
+            if (container && operationType === OperationType.GET) {
+                container.innerHTML = `
+                    <div class="review-card" style="border-color: var(--ghost-red);">
+                        <span class="player-name" style="color: var(--ghost-red);">SYSTEM_OFFLINE</span>
+                        <p class="player-text">PERMISSION_DENIED. TO ACTIVATE THE LIVE GUESTBOOK, DEPLOY THE RULES LOCATED IN 'firestore.rules' TO YOUR PROJECT '${firebaseConfig.projectId}'.</p>
+                    </div>
+                `;
+                const statusEl = document.getElementById('db-status');
+                if (statusEl) {
+                    statusEl.textContent = 'OFFLINE';
+                    statusEl.style.color = 'var(--ghost-red)';
+                }
+            } else if (operationType === OperationType.WRITE) {
+                alert("SUBMISSION FAILED. Please verify that the firestore rules are active in your Firebase Console.");
+            }
+        }
+
+        // Attach to window so the HTML button can find it
+        window.addReview = async () => {
+            const name = document.getElementById('nameInput').value.trim();
+            const msg = document.getElementById('msgInput').value.trim();
+
+            if (name && msg) {
+                try {
+                    await addDoc(reviewsCol, {
+                        playerName: name.toUpperCase(),
+                        message: msg.toUpperCase(),
+                        approved: false, 
+                        timestamp: serverTimestamp()
+                    });
+                    alert("DATA SENT! AWAITING HOST APPROVAL.");
+                    document.getElementById('nameInput').value = '';
+                    document.getElementById('msgInput').value = '';
+                } catch (e) {
+                    handleFirestoreError(e, OperationType.WRITE, 'reviews');
+                }
+            } else {
+                alert("ERROR: INPUTS EMPTY");
+            }
+        };
+
+        // Initialize Live Listener
+        let listenerStarted = false;
+        function startReviewsListener() {
+            if (listenerStarted) return;
+            listenerStarted = true;
+
+            // Single-field query (no manual composite indexes required - highly operational out-of-the-box!)
+            const q = query(reviewsCol, where("approved", "==", true));
+            onSnapshot(q, (snapshot) => {
+                const container = document.getElementById('reviewContainer');
+                container.innerHTML = '';
+                
+                const reviews = [];
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    let t = 0;
+                    if (data.timestamp) {
+                        t = data.timestamp.seconds ? data.timestamp.seconds * 1000 : (data.timestamp.toMillis ? data.timestamp.toMillis() : 0);
+                    }
+                    reviews.push({
+                        playerName: data.playerName || 'GUEST',
+                        message: data.message || '',
+                        timestamp: t
+                    });
+                });
+
+                // Client-side sort to avoid composite index requirements
+                reviews.sort((a, b) => b.timestamp - a.timestamp);
+
+                reviews.forEach((data) => {
+                    const card = document.createElement('div');
+                    card.className = 'review-card';
+                    for (const [tag, cls, text] of [['span','verified-badge','VERIFIED_LOG'], ['span','player-name','@' + data.playerName], ['p','player-text', data.message]]) {
+                        const el = document.createElement(tag); el.className = cls; el.textContent = text; card.appendChild(el);
+                    }
+                    container.appendChild(card);
+                });
+
+                if (reviews.length === 0) {
+                    container.innerHTML = '<p style="font-size:0.5rem; color:#444;">NO VERIFIED LOGS FOUND.</p>';
+                }
+
+                const statusEl = document.getElementById('db-status');
+                if (statusEl) {
+                    statusEl.textContent = 'ONLINE';
+                    statusEl.style.color = '#00FF00';
+                }
+            }, (error) => {
+                handleFirestoreError(error, OperationType.GET, 'reviews');
+            });
+        }
+
+        // Resilient Auth Flow: attempt anonymous sign-in first, but load data regardless
+        signInAnonymously(auth)
+            .then(() => {
+                console.log("Logged in anonymously.");
+                startReviewsListener();
+            })
+            .catch((error) => {
+                console.warn("Anonymous Auth failed, trying unauthenticated read:", error);
+                startReviewsListener();
+            });
+    </script>
+<script src="arcade.js"></script>
 </body>
 </html>
